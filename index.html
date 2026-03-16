@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Cumpleaños Freyser!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ 
+  <canvas id="particleCanvas"></canvas>
+  <div class="cursor" id="cursor"></div>
+ 
+  <!-- Globos flotantes -->
+  <div id="balloons"></div>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="crown">👑</div>
+    <p class="subtitle-top">✦ Una celebración especial ✦</p>
+    <h1 class="hero-title">Feliz<br>Cumpleaños</h1>
+    <h2 class="hero-name">Freyser</h2>
+    <div class="divider"></div>
+    <p class="message">
+      Que este día sea tan brillante como tu sonrisa<br>
+      y tan especial como todo lo que eres para nosotros.
+    </p>
+    <div class="age-badge">
+      <div class="age-ring">
+        <span class="age-number">🎂</span>
+        <span class="age-label">Tu día</span>
+      </div>
+    </div>
+    <div class="stars-row">★ ★ ★ ★ ★</div>
+  </section>
+ 
+  <!-- FOTO -->
+  <section class="photo-section">
+    <div class="photo-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <img src="WhatsApp Image 2026-03-15 at 9.27.35 PM (2).jpeg" alt="Freyser cumpleaños">
+      <div class="photo-overlay"></div>
+      <div class="photo-caption">¡Feliz cumpleaños, Freyser! 🎉</div>
+    </div>
+  </section>
+ 
+  <!-- MENSAJES -->
+  <section class="wishes-section">
+    <h3 class="wishes-title">✦ Con todo el cariño ✦</h3>
+ 
+    <!-- Mensaje especial de mamá -->
+    <div class="wish-card mom-card">
+      <div class="mom-label">💛 Un mensaje desde Estados Unidos</div>
+      Mi Freyser hermoso, hoy más que nunca siento el peso de la distancia,
+      pero también siento con más fuerza el amor tan grande que le tengo a usted.
+      Desde aquí, con los ojos llenos de lágrimas de alegría, quiero que sepa
+      que soy la mamá más orgullosa del mundo. He visto cómo ha crecido,
+      cómo ha madurado y cómo se ha convertido en el hombre increíble que es hoy.
+      Cada sacrificio que hemos vivido separados ha valido la pena al verle
+      sonreír así. No importa los kilómetros que nos separen — mi corazón
+      siempre está con usted, mi amor. Que Dios le bendiga hoy y siempre,
+      y sepa que en cada rincón de este mundo, su mamá lo lleva en el alma. ❤️
+      <div class="mom-signature">— Con todo mi amor, Mamá 🌹</div>
+    </div>
+ 
+    <div class="wish-card">
+      Freyser, eres una persona increíble que llena de luz cada lugar al que llega.
+      Tu alegría, tu energía y tu corazón enorme son un regalo para todos los que
+      te conocemos. Hoy celebramos que existes. 🥂
+    </div>
+ 
+    <div class="wish-card">
+      Que este nuevo año de vida esté lleno de éxitos, aventuras y momentos
+      que te hagan reír hasta que te duela la barriga. Te deseamos todo lo mejor
+      que el mundo tiene para ofrecerte. 🌟
+    </div>
+ 
+    <div class="stars-row">✦ ✦ ✦</div>
+  </section>
+ 
+  <!-- REPRODUCTOR DE MÚSICA -->
+  <div class="music-player">
+    <span class="music-label" id="musicLabel">▶ Reproducir</span>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+  </div>
+ 
+  <!-- FOOTER -->
+  <footer>
+    Hecho con cariño para ti · Que tengas el mejor cumpleaños
+  </footer>
+ 
+  <script src="script.js"></script>
+</body>
+</html>

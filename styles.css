@@ -1,0 +1,506 @@
+/* ============================================
+   VARIABLES DE COLOR
+   ============================================ */
+:root {
+  --gold: #D4AF37;
+  --gold-light: #F5D060;
+  --gold-deep: #A8830A;
+  --silver: #C0C0C0;
+  --silver-light: #E8E8E8;
+  --black: #0A0A0A;
+  --black-soft: #1A1A1A;
+  --black-mid: #2A2A2A;
+}
+ 
+/* ============================================
+   RESET & BASE
+   ============================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+body {
+  background: var(--black);
+  color: var(--silver-light);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+ 
+/* ============================================
+   CURSOR PERSONALIZADO
+   ============================================ */
+.cursor {
+  width: 14px;
+  height: 14px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.2s, height 0.2s;
+  mix-blend-mode: difference;
+}
+ 
+/* ============================================
+   CANVAS DE PARTÍCULAS
+   ============================================ */
+#particleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+ 
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+}
+ 
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 50%,
+    rgba(212,175,55,0.12) 0%,
+    rgba(192,192,192,0.04) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+ 
+.crown {
+  font-size: clamp(3rem, 8vw, 6rem);
+  animation: floatCrown 3s ease-in-out infinite;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 20px rgba(212,175,55,0.8));
+}
+ 
+.subtitle-top {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--silver);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+  margin-bottom: 1rem;
+}
+ 
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight: 900;
+  line-height: 0.9;
+  background: linear-gradient(
+    135deg,
+    var(--gold-light) 0%,
+    var(--gold) 40%,
+    var(--silver) 60%,
+    var(--gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.5s forwards;
+  position: relative;
+}
+ 
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--gold-light);
+  text-shadow:
+    0 0 40px rgba(212,175,55,0.5),
+    0 0 80px rgba(212,175,55,0.2);
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s forwards;
+  margin-top: 0.3rem;
+  letter-spacing: 0.05em;
+}
+ 
+.divider {
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    var(--silver),
+    var(--gold),
+    transparent
+  );
+  margin: 2rem auto;
+  opacity: 0;
+  animation: fadeUp 1s ease 1s forwards;
+  position: relative;
+}
+ 
+.divider::before,
+.divider::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+.divider::before { left: -1.2rem; }
+.divider::after  { right: -1.2rem; }
+ 
+.message {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.8;
+  max-width: 600px;
+  color: var(--silver-light);
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+ 
+/* Badge de cumpleaños */
+.age-badge {
+  margin: 2rem 0;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.4s forwards;
+}
+ 
+.age-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  animation: rotateBorder 8s linear infinite;
+  background: radial-gradient(circle, rgba(212,175,55,0.08), transparent);
+}
+ 
+.age-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+ 
+.age-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--silver);
+  text-transform: uppercase;
+}
+ 
+/* Fila de estrellas */
+.stars-row {
+  font-size: 1.2rem;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  margin: 1rem 0;
+  animation: starPulse 2s ease-in-out infinite;
+}
+ 
+/* ============================================
+   REPRODUCTOR DE MÚSICA
+   ============================================ */
+.music-player {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+ 
+.music-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+ 
+.music-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+  border: none;
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 0 25px rgba(212,175,55,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.music-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px rgba(212,175,55,0.8);
+}
+ 
+.music-btn.playing::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-light);
+  animation: rippleRing 1.5s linear infinite;
+}
+ 
+/* ============================================
+   SECCIÓN DE FOTO
+   ============================================ */
+.photo-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 2rem;
+}
+ 
+.photo-frame {
+  position: relative;
+  width: min(340px, 90vw);
+  opacity: 0;
+  animation: fadeUp 1.2s ease 1.8s forwards;
+}
+ 
+.photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: linear-gradient(
+    135deg,
+    var(--gold),
+    var(--silver),
+    var(--gold-deep),
+    var(--silver),
+    var(--gold)
+  );
+  border-radius: 4px;
+  z-index: -1;
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+}
+ 
+.photo-frame img {
+  width: 100%;
+  display: block;
+  filter: saturate(0.9) contrast(1.05);
+  border-radius: 2px;
+}
+ 
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+  border-radius: 2px;
+}
+ 
+.photo-caption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold-light);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  letter-spacing: 0.05em;
+}
+ 
+/* Esquinas decorativas del marco */
+.corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.corner-tl { top: -18px;    left: -18px;  border-width: 3px 0 0 3px; }
+.corner-tr { top: -18px;    right: -18px; border-width: 3px 3px 0 0; }
+.corner-bl { bottom: -18px; left: -18px;  border-width: 0 0 3px 3px; }
+.corner-br { bottom: -18px; right: -18px; border-width: 0 3px 3px 0; }
+ 
+/* ============================================
+   SECCIÓN DE MENSAJES / DESEOS
+   ============================================ */
+.wishes-section {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+ 
+.wishes-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--gold);
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+ 
+.wish-card {
+  background: linear-gradient(
+    135deg,
+    rgba(212,175,55,0.06),
+    rgba(192,192,192,0.04)
+  );
+  border: 1px solid rgba(212,175,55,0.25);
+  border-radius: 4px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.9;
+  color: var(--silver-light);
+  font-style: italic;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+ 
+.wish-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+.wish-card::before {
+  content: '"';
+  font-size: 5rem;
+  color: var(--gold);
+  opacity: 0.2;
+  position: absolute;
+  top: -1rem;
+  left: 1rem;
+  font-family: 'Playfair Display', serif;
+  line-height: 1;
+}
+ 
+/* Tarjeta especial de mamá */
+.mom-card {
+  border-color: rgba(212,175,55,0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(212,175,55,0.1),
+    rgba(192,192,192,0.06)
+  );
+}
+ 
+.mom-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-style: normal;
+}
+ 
+.mom-signature {
+  margin-top: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+}
+ 
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid rgba(212,175,55,0.2);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: rgba(192,192,192,0.4);
+  text-transform: uppercase;
+}
+ 
+/* ============================================
+   GLOBOS FLOTANTES
+   ============================================ */
+.balloon {
+  position: fixed;
+  font-size: 2rem;
+  animation: balloonFloat linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+ 
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+@keyframes floatCrown {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50%       { transform: translateY(-18px) rotate(5deg); }
+}
+ 
+@keyframes rotateBorder {
+  0%   { box-shadow: 0 0 30px rgba(212,175,55,0.4), 0 0 0 4px rgba(212,175,55,0.1); }
+  50%  { box-shadow: 0 0 50px rgba(212,175,55,0.7), 0 0 0 6px rgba(212,175,55,0.2); }
+  100% { box-shadow: 0 0 30px rgba(212,175,55,0.4), 0 0 0 4px rgba(212,175,55,0.1); }
+}
+ 
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+ 
+@keyframes rippleRing {
+  0%   { transform: scale(1);   opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+ 
+@keyframes starPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+ 
+@keyframes balloonFloat {
+  0%   { transform: translateY(100vh) rotate(-10deg); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-10vh) rotate(10deg);  opacity: 0; }
+}
